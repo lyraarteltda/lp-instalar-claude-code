@@ -95,11 +95,8 @@ claude --version
 # 3. Entrar no diretório do seu projeto
 cd ~/meu-projeto
 
-# 4. Iniciar o Claude (REPL interativo)
-claude
-
-# 5. Já dentro do REPL, autenticar
-/login</code></pre>
+# 4. Iniciar o Claude (no primeiro uso, ele pede o login pelo navegador)
+claude</code></pre>
 <div class="callout"><strong>É só isso para começar.</strong> O resto do guia é para você entender o que aconteceu e como customizar.</div>
 
 <h2 id="install">2. Métodos de instalação</h2>
@@ -134,19 +131,18 @@ claude
 
 </div>
 
-<h3>npm (legado)</h3>
-<p>Existia o pacote <code>@anthropic-ai/claude-code</code> no npm. Ainda funciona mas <strong>não é mais o caminho recomendado</strong> — o instalador nativo é mais rápido, não depende de Node, e atualiza sozinho.</p>
-<pre><code># só se você realmente precisa do path antigo
-npm install -g @anthropic-ai/claude-code</code></pre>
+<h3>npm (alternativa)</h3>
+<p>A documentação oficial mantém o pacote <code>@anthropic-ai/claude-code</code> no npm como alternativa suportada. Ele exige Node.js 22 ou mais novo. O recomendado continua sendo o instalador nativo, que não depende de Node e se atualiza sozinho.</p>
+<pre><code>npm install -g @anthropic-ai/claude-code</code></pre>
 
 <h3>Verificar a instalação</h3>
 <pre><code>claude --version
 claude doctor   # checa permissões, path, login, autoupdate</code></pre>
 
 <h2 id="login">3. Primeiro login</h2>
-<p>Na primeira vez que você roda <code>claude</code> dentro de uma pasta, ele abre o REPL e pede para autenticar. Você tem três caminhos:</p>
+<p>Na primeira vez que você roda <code>claude</code>, ele pede para autenticar. O Claude Code exige uma conta Pro, Max, Ultra, Team, Enterprise ou do Console: o plano gratuito do claude.ai não inclui o Claude Code. Você tem três caminhos:</p>
 <ol>
-  <li><strong>Claude Pro / Max (mais comum):</strong> dentro do REPL digite <code>/login</code> → o navegador abre, você autoriza, e pronto. Sem cartão de crédito separado, sem chave de API — usa a sua assinatura.</li>
+  <li><strong>Assinatura do Claude (mais comum):</strong> no primeiro uso, escolha entrar com a sua conta: o navegador abre, você autoriza, e pronto. Depois, <code>/login</code> serve para trocar de conta. Sem cartão de crédito separado, sem chave de API — usa a sua assinatura.</li>
   <li><strong>Anthropic API key:</strong> defina <code>ANTHROPIC_API_KEY</code> no ambiente antes de subir o REPL. Útil para CI, servidores, e workflows automatizados.</li>
   <li><strong>Amazon Bedrock / Google Vertex:</strong> empresas que já têm contrato com AWS ou GCP podem rotear o Claude pelo provedor de cloud — variáveis <code>CLAUDE_CODE_USE_BEDROCK=1</code> ou <code>CLAUDE_CODE_USE_VERTEX=1</code>.</li>
 </ol>
@@ -210,7 +206,7 @@ claude doctor   # checa permissões, path, login, autoupdate</code></pre>
   <thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
   <tbody>
     <tr><td><code>/help</code></td><td>Lista todos os comandos disponíveis</td></tr>
-    <tr><td><code>/login</code> / <code>/logout</code></td><td>Autentica ou desconecta a conta</td></tr>
+    <tr><td><code>/login</code> / <code>/logout</code></td><td>Troca de conta ou desconecta</td></tr>
     <tr><td><code>/init</code></td><td>Cria um <code>CLAUDE.md</code> inicial baseado no seu projeto</td></tr>
     <tr><td><code>/clear</code></td><td>Limpa o contexto da conversa atual</td></tr>
     <tr><td><code>/compact</code></td><td>Compacta o histórico para liberar contexto sem perder o fio</td></tr>
