@@ -144,7 +144,7 @@ claude doctor   # checa permissões, path, login, autoupdate</code></pre>
 <ol>
   <li><strong>Assinatura do Claude (mais comum):</strong> no primeiro uso, escolha entrar com a sua conta: o navegador abre, você autoriza, e pronto. Depois, <code>/login</code> serve para trocar de conta. Sem cartão de crédito separado, sem chave de API — usa a sua assinatura.</li>
   <li><strong>Anthropic API key:</strong> defina <code>ANTHROPIC_API_KEY</code> no ambiente antes de subir o REPL. Útil para CI, servidores, e workflows automatizados.</li>
-  <li><strong>Amazon Bedrock / Google Vertex:</strong> empresas que já têm contrato com AWS ou GCP podem rotear o Claude pelo provedor de cloud — variáveis <code>CLAUDE_CODE_USE_BEDROCK=1</code> ou <code>CLAUDE_CODE_USE_VERTEX=1</code>.</li>
+  <li><strong>Amazon Bedrock / Plataforma de Agentes do Google Cloud:</strong> empresas que já têm contrato com AWS ou Google Cloud podem rotear o Claude pelo provedor de cloud — variáveis <code>CLAUDE_CODE_USE_BEDROCK=1</code> ou <code>CLAUDE_CODE_USE_VERTEX=1</code> (a documentação chama o serviço do Google de «Google Cloud’s Agent Platform»).</li>
 </ol>
 <div class="callout">As credenciais ficam salvas em <code>~/.claude/.credentials.json</code> (Linux/Windows) ou no <strong>Keychain do macOS</strong> (preferido, mais seguro). Você não precisa fazer login de novo a cada sessão.</div>
 
@@ -215,7 +215,7 @@ claude doctor   # checa permissões, path, login, autoupdate</code></pre>
     <tr><td><code>/mcp</code></td><td>Mostra status dos servidores MCP conectados</td></tr>
     <tr><td><code>/cost</code></td><td>Mostra consumo de tokens da sessão</td></tr>
     <tr><td><code>!&lt;cmd&gt;</code></td><td>Executa um comando shell e injeta a saída no contexto</td></tr>
-    <tr><td><span class="kbd">Esc</span> <span class="kbd">Esc</span></td><td>Edita a última mensagem que você enviou</td></tr>
+    <tr><td><span class="kbd">Esc</span> <span class="kbd">Esc</span></td><td>Limpa o texto que você está digitando (e guarda no histórico) ou, com o campo vazio, volta a um ponto anterior da conversa</td></tr>
   </tbody>
 </table>
 
