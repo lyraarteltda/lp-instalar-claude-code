@@ -114,6 +114,7 @@ claude</code></pre>
     <h3>macOS (Homebrew)</h3>
     <p>Para quem prefere gerenciar via brew:</p>
     <pre><code>brew install --cask claude-code</code></pre>
+    <p>O cask <code>claude-code</code> segue o canal estável (cerca de uma semana atrás); <code>claude-code@latest</code> segue o canal mais recente. Pelo Homebrew, o Claude Code não se atualiza sozinho: rode <code>brew upgrade claude-code</code> (ou <code>brew upgrade claude-code@latest</code>) de tempos em tempos.</p>
   </div>
 
   <div class="os-card">
@@ -132,8 +133,8 @@ claude</code></pre>
 </div>
 
 <h3>npm (alternativa)</h3>
-<p>A documentação oficial mantém o pacote <code>@anthropic-ai/claude-code</code> no npm como alternativa suportada. Ele exige Node.js 22 ou mais novo. O recomendado continua sendo o instalador nativo, que não depende de Node e se atualiza sozinho.</p>
-<pre><code>npm install -g @anthropic-ai/claude-code</code></pre>
+<p>A documentação oficial mantém o pacote <code>@anthropic-ai/claude-code</code> no npm como alternativa suportada. Ele exige Node.js 18 ou mais novo e instala o mesmo binário nativo do instalador. Não use <code>sudo</code>. Para atualizar, rode o mesmo comando de novo (evite <code>npm update -g</code>). O recomendado continua sendo o instalador nativo, que se atualiza sozinho em segundo plano.</p>
+<pre><code>npm install -g @anthropic-ai/claude-code@latest</code></pre>
 
 <h3>Verificar a instalação</h3>
 <pre><code>claude --version
@@ -142,14 +143,14 @@ claude doctor   # checa permissões, path, login, autoupdate</code></pre>
 <h2 id="login">3. Primeiro login</h2>
 <p>Na primeira vez que você roda <code>claude</code>, ele pede para autenticar. O Claude Code exige uma conta Pro, Max, Ultra, Team, Enterprise ou do Console: o plano gratuito do claude.ai não inclui o Claude Code. Você tem três caminhos:</p>
 <ol>
-  <li><strong>Assinatura do Claude (mais comum):</strong> no primeiro uso, escolha entrar com a sua conta: o navegador abre, você autoriza, e pronto. Depois, <code>/login</code> serve para trocar de conta. Sem cartão de crédito separado, sem chave de API — usa a sua assinatura.</li>
+  <li><strong>Assinatura do Claude (mais comum):</strong> no primeiro uso, escolha entrar com a sua conta: o navegador abre, você autoriza, e pronto. Depois, <code>/login</code> serve para trocar de conta. Sem cartão de crédito separado, sem chave de API: usa a sua assinatura.</li>
   <li><strong>Anthropic API key:</strong> defina <code>ANTHROPIC_API_KEY</code> no ambiente antes de subir o REPL. Útil para CI, servidores, e workflows automatizados.</li>
-  <li><strong>Amazon Bedrock / Plataforma de Agentes do Google Cloud:</strong> empresas que já têm contrato com AWS ou Google Cloud podem rotear o Claude pelo provedor de cloud — variáveis <code>CLAUDE_CODE_USE_BEDROCK=1</code> ou <code>CLAUDE_CODE_USE_VERTEX=1</code> (a documentação chama o serviço do Google de «Google Cloud’s Agent Platform»).</li>
+  <li><strong>Amazon Bedrock / Plataforma de Agentes do Google Cloud:</strong> empresas que já têm contrato com AWS ou Google Cloud podem rotear o Claude pelo provedor de cloud, com as variáveis <code>CLAUDE_CODE_USE_BEDROCK=1</code> ou <code>CLAUDE_CODE_USE_VERTEX=1</code> (a documentação chama o serviço do Google de «Google Cloud’s Agent Platform»).</li>
 </ol>
 <div class="callout">As credenciais ficam salvas em <code>~/.claude/.credentials.json</code> (Linux/Windows) ou no <strong>Keychain do macOS</strong> (preferido, mais seguro). Você não precisa fazer login de novo a cada sessão.</div>
 
 <h2 id="files">4. Arquivos principais</h2>
-<p>O comportamento do Claude Code é controlado por arquivos espalhados em três escopos: <strong>usuário</strong> (vale para todos os seus projetos), <strong>projeto</strong> (vale só dentro daquele repo) e <strong>local</strong> (não vai para o git). Memorize esta tabela — é o mapa mental que faz a diferença entre usar o Claude como brinquedo ou como ferramenta de produção:</p>
+<p>O comportamento do Claude Code é controlado por arquivos espalhados em três escopos: <strong>usuário</strong> (vale para todos os seus projetos), <strong>projeto</strong> (vale só dentro daquele repo) e <strong>local</strong> (não vai para o git). Memorize esta tabela: é o mapa mental que faz a diferença entre usar o Claude como brinquedo ou como ferramenta de produção:</p>
 
 <table>
   <thead>
@@ -184,12 +185,12 @@ claude doctor   # checa permissões, path, login, autoupdate</code></pre>
     <tr>
       <td>Slash commands customizados</td>
       <td><code>~/.claude/commands/&lt;cmd&gt;.md</code><br><code>.claude/commands/&lt;cmd&gt;.md</code></td>
-      <td>Atalhos do tipo <code>/deploy</code>, <code>/test</code>, <code>/review</code>. Cada comando é um <code>.md</code> com o prompt — Claude executa quando você digita o slash no REPL.</td>
+      <td>Atalhos do tipo <code>/deploy</code>, <code>/test</code>, <code>/review</code>. Cada comando é um <code>.md</code> com o prompt, e o Claude executa quando você digita o slash no REPL.</td>
     </tr>
     <tr>
       <td>Auto-memória</td>
       <td><code>~/.claude/projects/&lt;slug&gt;/memory/</code></td>
-      <td>Sistema persistente que o Claude usa para lembrar fatos sobre você, feedback recebido e contexto do projeto entre sessões. Atualizado automaticamente — você não precisa editar.</td>
+      <td>Sistema persistente que o Claude usa para lembrar fatos sobre você, feedback recebido e contexto do projeto entre sessões. Atualizado automaticamente, você não precisa editar.</td>
     </tr>
     <tr>
       <td>Histórico de sessões</td>
@@ -208,12 +209,12 @@ claude doctor   # checa permissões, path, login, autoupdate</code></pre>
     <tr><td><code>/help</code></td><td>Lista todos os comandos disponíveis</td></tr>
     <tr><td><code>/login</code> / <code>/logout</code></td><td>Troca de conta ou desconecta</td></tr>
     <tr><td><code>/init</code></td><td>Cria um <code>CLAUDE.md</code> inicial baseado no seu projeto</td></tr>
-    <tr><td><code>/clear</code></td><td>Limpa o contexto da conversa atual</td></tr>
+    <tr><td><code>/clear</code></td><td>Começa uma conversa nova, com o contexto vazio</td></tr>
     <tr><td><code>/compact</code></td><td>Compacta o histórico para liberar contexto sem perder o fio</td></tr>
-    <tr><td><code>/model</code></td><td>Troca o modelo (Opus, Sonnet, Haiku)</td></tr>
-    <tr><td><code>/agents</code></td><td>Lista subagentes disponíveis</td></tr>
-    <tr><td><code>/mcp</code></td><td>Mostra status dos servidores MCP conectados</td></tr>
-    <tr><td><code>/cost</code></td><td>Mostra consumo de tokens da sessão</td></tr>
+    <tr><td><code>/model</code></td><td>Troca o modelo e o salva como padrão para as próximas sessões</td></tr>
+    <tr><td><code>/agents</code></td><td>Lembra como pedir ao Claude para criar ou gerenciar subagentes (arquivos em <code>.claude/agents/</code>)</td></tr>
+    <tr><td><code>/mcp</code></td><td>Gerencia as conexões com servidores MCP e a autenticação deles</td></tr>
+    <tr><td><code>/usage</code></td><td>Mostra o custo da sessão, os limites de uso do plano e estatísticas (<code>/cost</code> é um atalho para ele)</td></tr>
     <tr><td><code>!&lt;cmd&gt;</code></td><td>Executa um comando shell e injeta a saída no contexto</td></tr>
     <tr><td><span class="kbd">Esc</span> <span class="kbd">Esc</span></td><td>Limpa o texto que você está digitando (e guarda no histórico) ou, com o campo vazio, volta a um ponto anterior da conversa</td></tr>
   </tbody>
@@ -221,28 +222,28 @@ claude doctor   # checa permissões, path, login, autoupdate</code></pre>
 
 <h2 id="next">6. Próximos passos</h2>
 <ul>
-  <li>Rode <code>/init</code> num projeto seu — o Claude vai gerar um <code>CLAUDE.md</code> inicial baseado no que ele lê do código.</li>
+  <li>Rode <code>/init</code> num projeto seu: o Claude vai gerar um <code>CLAUDE.md</code> inicial baseado no que ele lê do código.</li>
   <li>Adicione o primeiro <strong>skill</strong>: crie <code>.claude/skills/meu-deploy/SKILL.md</code> com o frontmatter <code>name</code> + <code>description</code> e um passo-a-passo do seu processo de deploy. Da próxima vez que você pedir para fazer deploy, Claude carrega o skill e segue.</li>
   <li>Configure um servidor MCP: o <code>.mcp.json</code> pode ligar Claude ao Playwright (testes de browser), Supabase (queries diretas), ou ao GitHub (PRs e issues sem sair do REPL).</li>
-  <li>Compartilhe o <code>.claude/</code> do projeto com o time via git. <code>settings.local.json</code> fica gitignored — o resto vira convenção do time.</li>
+  <li>Compartilhe o <code>.claude/</code> do projeto com o time via git. <code>settings.local.json</code> fica fora do git; o resto vira convenção do time.</li>
 </ul>
 
 <hr>
 
 <h3>Links oficiais</h3>
 <ul>
-  <li><a href="https://code.claude.com/docs/en/overview" rel="noopener">Documentação oficial — Overview</a></li>
+  <li><a href="https://code.claude.com/docs/en/overview" rel="noopener">Documentação oficial: Overview</a></li>
   <li><a href="https://code.claude.com/docs/en/setup" rel="noopener">Setup &amp; instalação</a></li>
   <li><a href="https://code.claude.com/docs/en/memory" rel="noopener">CLAUDE.md &amp; memory</a></li>
   <li><a href="https://code.claude.com/docs/en/settings" rel="noopener">settings.json reference</a></li>
   <li><a href="https://code.claude.com/docs/en/skills" rel="noopener">Skills</a></li>
   <li><a href="https://code.claude.com/docs/en/sub-agents" rel="noopener">Subagents</a></li>
-  <li><a href="https://code.claude.com/docs/en/mcp" rel="noopener">MCP — Model Context Protocol</a></li>
+  <li><a href="https://code.claude.com/docs/en/mcp" rel="noopener">MCP (Model Context Protocol)</a></li>
   <li><a href="https://code.claude.com/docs/en/slash-commands" rel="noopener">Slash commands</a></li>
 </ul>
 
 <footer>
-  <p>Página mantida por <a href="https://maestrosdaia.com">Maestros da IA</a>. Conteúdo baseado na documentação oficial da Anthropic em <code>code.claude.com/docs</code>. Última atualização: 11 de abril de 2026; comando do winget corrigido em 10 de dezembro de 2026.</p>
+  <p>Página mantida por <a href="https://maestrosdaia.com">Maestros da IA</a>. Conteúdo baseado na documentação oficial da Anthropic em <code>code.claude.com/docs</code>. Última atualização: 11 de abril de 2026; instalação, atualização e tabela de comandos conferidas com a documentação oficial em 12 de dezembro de 2026.</p>
   <p><a href="https://politica.maestrosdaia.com/">Política de Privacidade</a></p>
 </footer>
 
